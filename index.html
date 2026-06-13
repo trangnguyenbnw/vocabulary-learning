@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shuu Brain 🧠</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#FAFAFA;
+  --bg2:#F4F4F2;
+  --bg3:#EEEDE9;
+  --white:#FFFFFF;
+  --ink:#1C1917;
+  --ink2:#292524;
+  --ink3:#44403C;
+  --muted:#78716C;
+  --mid:#A8A29E;
+  --border:rgba(0,0,0,0.09);
+  --border2:rgba(0,0,0,0.06);
+  --blue:#185FA5;
+  --blue-bg:#E6F1FB;
+  --blue-text:#0C447C;
+  --green:#1D9E75;
+  --green-bg:#E1F5EE;
+  --green-text:#085041;
+  --red:#E24B4A;
+  --red-bg:#FCEBEB;
+  --red-text:#501313;
+  --amber:#BA7517;
+  --amber-bg:#FAEEDA;
+  --amber-text:#633806;
+  --purple-bg:#EEEDFE;
+  --purple-text:#3C3489;
+  --phrase-bg:#FAECE7;
+  --phrase-text:#712B13;
+  --r:8px;
+  --r-lg:12px;
+  --font:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;font-size:13px;line-height:1.7;overflow-x:hidden;}
+
+/* ── HEADER ── */
+.hdr{
+  background:var(--white);
+  border-bottom:0.5px solid var(--border);
+  display:flex;align-items:stretch;
+  position:sticky;top:0;z-index:200;
+}
+.logo-wrap{
+  padding:0 24px;border-right:0.5px solid var(--border);
+  display:flex;align-items:center;gap:10px;cursor:pointer;min-width:152px;
+}
+.logo-main{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:0.01em;}
+.logo-sub{font-size:9px;color:var(--mid);letter-spacing:0.08em;margin-top:1px;}
+.nav{display:flex;flex:1;overflow-x:auto;}
+.nav-btn{
+  padding:0 18px;height:46px;border:none;background:transparent;
+  font-family:var(--font);font-size:12px;letter-spacing:0.02em;
+  color:var(--muted);cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;white-space:nowrap;
+}
+.nav-btn:hover{color:var(--ink);}
+.nav-btn.on{color:var(--ink);border-bottom-color:var(--blue);font-weight:500;}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px;padding:0 20px;border-left:0.5px solid var(--border);flex-shrink:0;}
+.word-count{font-size:11px;color:var(--mid);}
+.due-pill{
+  display:none;align-items:center;gap:6px;
+  background:var(--blue);color:var(--blue-bg);
+  font-size:11px;padding:4px 12px;border-radius:20px;cursor:pointer;white-space:nowrap;
+}
+.due-pill.on{display:flex;}
+
+/* ── WRAP ── */
+.wrap{max-width:940px;margin:0 auto;padding:0 28px 80px;}
+.tab{display:none;}.tab.on{display:block;}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{padding:32px 0 20px;border-bottom:0.5px solid var(--border);margin-bottom:28px;}
+.sec-title{font-size:clamp(22px,3.5vw,36px);font-weight:700;letter-spacing:-0.02em;line-height:1.1;color:var(--ink);}
+.sec-title em{font-style:normal;font-weight:300;color:var(--muted);}
+.sec-note{font-size:11px;color:var(--mid);margin-top:6px;line-height:1.8;}
+
+/* ── VOCAB TOOLBAR ── */
+.v-toolbar{display:flex;gap:0;border:0.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:24px;background:var(--white);}
+.v-search{
+  flex:1;min-width:140px;padding:9px 14px;
+  font-family:var(--font);font-size:12px;
+  border:none;background:transparent;color:var(--ink);outline:none;
+}
+.v-search::placeholder{color:var(--mid);}
+.sort-btn{
+  padding:9px 13px;border:none;background:transparent;
+  font-family:var(--font);font-size:11px;
+  color:var(--muted);cursor:pointer;
+  border-left:0.5px solid var(--border);transition:all .15s;white-space:nowrap;
+}
+.sort-btn:hover{background:var(--bg2);color:var(--ink);}
+.sort-btn.on{background:var(--blue);color:var(--blue-bg);font-weight:500;}
+
+/* ── DATE GROUP ── */
+.date-group{margin-bottom:28px;}
+.date-header{
+  display:flex;align-items:center;gap:10px;
+  padding-bottom:10px;margin-bottom:12px;
+  border-bottom:0.5px solid var(--border2);
+}
+.group-date{font-size:13px;font-weight:500;color:var(--ink);}
+.group-count{font-size:12px;color:var(--muted);}
+.studied-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 9px;border-radius:20px;
+  background:var(--green-bg);color:var(--green-text);
+  font-size:11px;border:0.5px solid rgba(29,158,117,0.3);
+}
+.link-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;background:var(--bg2);border:0.5px solid var(--border);
+  border-radius:20px;font-size:12px;color:var(--muted);
+  text-decoration:none;margin-bottom:12px;transition:background .15s;
+}
+.link-chip:hover{background:var(--bg3);color:var(--ink);}
+
+/* ── WORD CARD ── */
+.word-card{
+  background:var(--white);border:0.5px solid var(--border);
+  border-radius:var(--r-lg);padding:14px 16px;margin-bottom:8px;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.wc-body{flex:1;min-width:0;}
+.wc-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;}
+.wc-word{font-size:14px;font-weight:600;color:var(--ink);}
+.wc-def{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:3px;}
+.wc-ex{font-size:12px;color:var(--mid);font-style:italic;line-height:1.5;}
+.wc-links{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.camb{font-size:11px;color:var(--mid);text-decoration:none;border-bottom:0.5px solid var(--border);}
+.camb:hover{color:var(--blue);border-bottom-color:var(--blue);}
+
+/* ── POS TAGS ── */
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;}
+.t-noun{background:var(--blue-bg);color:var(--blue-text);}
+.t-verb{background:var(--green-bg);color:var(--green-text);}
+.t-adjective,.t-adj{background:var(--purple-bg);color:var(--purple-text);}
+.t-adv{background:var(--amber-bg);color:var(--amber-text);}
+.t-phrase{background:var(--phrase-bg);color:var(--phrase-text);}
+.t-other{background:var(--bg3);color:var(--ink3);}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:7px 14px;font-family:var(--font);font-size:12px;cursor:pointer;
+  border:0.5px solid var(--border);background:var(--white);color:var(--ink3);
+  border-radius:var(--r);transition:all .15s;
+}
+.btn:hover{border-color:var(--ink3);background:var(--bg2);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn-primary{background:var(--blue);border:none;color:var(--blue-bg);font-family:var(--font);font-size:12px;padding:8px 16px;border-radius:var(--r);cursor:pointer;font-weight:500;transition:background .15s;}
+.btn-primary:hover{background:var(--blue-text);}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;}
+.btn-sm{padding:4px 10px;font-size:11px;}
+.btn-danger{background:transparent;border:0.5px solid var(--red);color:#A32D2D;font-family:var(--font);font-size:11px;padding:4px 9px;border-radius:var(--r);cursor:pointer;transition:background .15s;}
+.btn-danger:hover{background:var(--red-bg);}
+
+/* ── INPUTS ── */
+.inp{
+  width:100%;padding:9px 12px;font-family:var(--font);font-size:13px;
+  border:0.5px solid var(--border);background:var(--white);color:var(--ink);
+  outline:none;border-radius:var(--r);transition:border-color .15s;
+}
+.inp:focus{border-color:var(--blue);}
+.inp::placeholder{color:var(--mid);}
+.ta{
+  width:100%;padding:10px 12px;font-family:var(--font);font-size:12px;
+  border:0.5px solid var(--border);background:var(--white);color:var(--ink);
+  outline:none;border-radius:var(--r);resize:vertical;min-height:110px;
+  transition:border-color .15s;line-height:1.8;
+}
+.ta:focus{border-color:var(--blue);}
+.ta::placeholder{color:var(--mid);}
+
+/* ── STATUS / LOADING ── */
+.sline{font-size:12px;color:var(--muted);min-height:18px;margin-top:6px;}
+.ld{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--muted);animation:bk 1.2s infinite;margin:0 1px;}
+.ld:nth-child(2){animation-delay:.2s;}.ld:nth-child(3){animation-delay:.4s;}
+@keyframes bk{0%,80%,100%{opacity:.15;}40%{opacity:1;}}
+
+/* ── ADD TAB ── */
+.add-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:0.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-top:20px;}
+.add-panel{padding:24px;border-right:0.5px solid var(--border);background:var(--white);}
+.add-panel:last-child{border-right:none;}
+.ap-num{font-size:10px;color:var(--mid);margin-bottom:4px;letter-spacing:0.06em;}
+.ap-title{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--ink);}
+.ap-hint{font-size:12px;color:var(--muted);line-height:1.9;margin-bottom:14px;}
+.ap-hint code{font-family:var(--font);font-size:11px;background:var(--bg2);border:0.5px solid var(--border);padding:1px 5px;border-radius:4px;}
+.api-setup{border:0.5px dashed var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;background:var(--bg);}
+.api-setup summary{font-size:12px;cursor:pointer;color:var(--ink3);}
+.api-setup p{font-size:12px;color:var(--muted);margin:8px 0;line-height:1.8;}
+.api-setup a{color:var(--blue);}
+
+/* ── STUDY HOME ── */
+.today-box{border:0.5px solid var(--border);border-radius:var(--r-lg);padding:20px 24px;margin-bottom:24px;background:var(--white);}
+.today-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:12px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.chip{padding:3px 10px;font-size:12px;border:0.5px solid var(--border);border-radius:20px;color:var(--muted);background:transparent;}
+.chip.due{border-color:var(--blue);color:var(--blue);background:var(--blue-bg);}
+.sets-label{font-size:11px;color:var(--mid);letter-spacing:0.06em;padding-bottom:8px;border-bottom:0.5px solid var(--border2);margin-bottom:14px;}
+.sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));border:0.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--white);}
+.set-tile{padding:16px 18px;border-right:0.5px solid var(--border);border-bottom:0.5px solid var(--border);cursor:pointer;transition:background .15s;}
+.set-tile:hover{background:var(--bg2);}
+.set-tile.studied-tile{background:var(--green-bg);}
+.set-tile.studied-tile:hover{background:#c9ede0;}
+.tile-date{font-size:10px;color:var(--mid);margin-bottom:5px;}
+.tile-words{font-size:12px;font-weight:500;color:var(--ink);line-height:1.6;}
+.tile-meta{font-size:10px;color:var(--mid);margin-top:6px;display:flex;align-items:center;gap:6px;}
+.tile-studied-badge{background:var(--green-bg);color:var(--green-text);border:0.5px solid rgba(29,158,117,0.3);border-radius:10px;padding:0 7px;font-size:9px;}
+
+/* ── STUDY SCREEN ── */
+#study-screen{display:none;}
+.study-top{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:0.5px solid var(--border);margin-bottom:20px;}
+.study-name{font-size:12px;color:var(--muted);}
+.prog-track{flex:1;height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--blue);transition:width .3s;}
+.prog-lbl{font-size:11px;color:var(--mid);white-space:nowrap;}
+.skip-row{display:flex;justify-content:flex-end;margin-bottom:8px;}
+
+.act-lbl{font-size:11px;color:var(--muted);margin-bottom:10px;letter-spacing:0.06em;}
+.q-card{border:0.5px solid var(--border);border-radius:var(--r-lg);padding:24px 28px;margin-bottom:16px;background:var(--white);}
+.q-word{font-size:22px;font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:8px;}
+.q-def{font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:6px;}
+.q-hint{font-size:12px;color:var(--muted);}
+
+.opt-btn{
+  display:block;width:100%;text-align:left;
+  padding:11px 14px;font-family:var(--font);font-size:13px;cursor:pointer;
+  border:0.5px solid var(--border);border-radius:var(--r);
+  background:var(--white);color:var(--ink);margin-bottom:8px;transition:all .15s;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--blue);background:var(--blue-bg);}
+.opt-btn.ok{border-color:var(--green);background:var(--green-bg);color:var(--green-text);}
+.opt-btn.bad{border-color:var(--red);background:var(--red-bg);color:var(--red-text);}
+
+.reveal-box{background:var(--bg2);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;}
+.reveal-lbl{font-size:10px;color:var(--mid);margin-bottom:5px;}
+.reveal-ans{font-size:14px;font-weight:600;color:var(--ink);}
+.reveal-ex{font-size:12px;color:var(--muted);margin-top:4px;font-style:italic;}
+
+/* ── FEEDBACK ── */
+.fb{border-radius:var(--r-lg);padding:14px 16px;margin-top:10px;}
+.fb-ok{border:0.5px solid var(--green);background:var(--green-bg);}
+.fb-bad{border:0.5px solid var(--red);background:var(--red-bg);}
+.fb-mid{border:0.5px solid var(--amber);background:var(--amber-bg);}
+.fb-lbl{font-size:11px;font-weight:500;margin-bottom:4px;}
+.fb-txt{font-size:13px;line-height:1.7;}
+
+/* ── RETRY BANNER ── */
+.retry-note{
+  background:var(--amber-bg);border:0.5px solid var(--amber);
+  border-radius:var(--r);padding:8px 14px;
+  font-size:12px;color:var(--amber-text);
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+
+/* ── REVIEW CARD ── */
+.rv-card{border:0.5px solid var(--red);border-radius:var(--r-lg);padding:18px 22px;margin-top:14px;background:var(--red-bg);}
+.rv-ttl{font-size:10px;color:#A32D2D;margin-bottom:8px;font-weight:500;}
+.rv-word{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.rv-def{font-size:13px;color:var(--ink3);margin-bottom:3px;}
+.rv-ex{font-size:12px;color:var(--muted);margin-bottom:10px;font-style:italic;}
+
+/* ── COMPLETE ── */
+.complete-wrap{text-align:center;padding:60px 24px;}
+.complete-big{font-size:36px;font-weight:700;line-height:1.1;margin-bottom:10px;}
+.complete-sub{font-size:12px;color:var(--muted);margin-bottom:24px;}
+
+/* ── TEST ── */
+.test-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:0.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:16px;background:var(--white);}
+.test-tile{padding:16px;border-right:0.5px solid var(--border);cursor:pointer;transition:background .15s;text-align:center;}
+.test-tile:last-child{border-right:none;}
+.test-tile:hover{background:var(--bg2);}
+.test-tile.on{background:var(--blue);}
+.test-tile.on .tile-ico,.test-tile.on .tile-lbl{color:var(--blue-bg)!important;opacity:.9;}
+.tile-ico{font-size:16px;margin-bottom:5px;}
+.tile-lbl{font-size:11px;color:var(--muted);}
+.test-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.test-chip{padding:3px 10px;font-size:11px;border:0.5px solid var(--border);color:var(--muted);border-radius:20px;}
+.test-para-box{border:0.5px solid var(--border);border-radius:var(--r-lg);padding:28px 32px;margin:16px 0;background:var(--white);}
+.test-para{font-size:14px;line-height:2.2;color:var(--ink);}
+.test-para mark{background:var(--blue);color:var(--white);border-radius:3px;padding:0 3px;}
+.test-wordlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border:0.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-top:14px;background:var(--white);}
+.twi{padding:12px 16px;border-right:0.5px solid var(--border);border-bottom:0.5px solid var(--border);}
+.twi-name{font-size:13px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.twi-def{font-size:12px;color:var(--muted);}
+
+/* ── SRS DASHBOARD ── */
+.srs-dash{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:0.5px solid var(--border);border-radius:var(--r-lg);
+  overflow:hidden;background:var(--white);margin-bottom:16px;
+}
+.srs-stat{
+  padding:20px 16px;border-right:0.5px solid var(--border);
+  text-align:center;
+}
+.srs-stat:last-child{border-right:none;}
+.srs-num{font-size:28px;font-weight:700;color:var(--ink);line-height:1;margin-bottom:6px;}
+.srs-lbl{font-size:10px;color:var(--mid);letter-spacing:.06em;text-transform:uppercase;}
+.srs-stat-limit .srs-num{cursor:pointer;border-bottom:1px dashed var(--border);display:inline-block;}
+.srs-stat-limit .srs-num:hover{border-bottom-color:var(--blue);color:var(--blue);}
+.srs-limit-inp{width:60px;font-size:28px;font-weight:700;font-family:var(--font);
+  border:none;border-bottom:2px solid var(--blue);background:transparent;
+  color:var(--ink);text-align:center;outline:none;padding:0;}
+
+.srs-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px;}
+.srs-btn{
+  padding:24px 20px;border-radius:var(--r-lg);border:0.5px solid var(--border);
+  background:var(--white);cursor:pointer;text-align:left;
+  transition:all .15s;font-family:var(--font);
+}
+.srs-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.07);}
+.srs-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.srs-btn-new{border-color:rgba(24,95,165,.25);background:var(--blue-bg);}
+.srs-btn-new:hover:not(:disabled){border-color:var(--blue);background:#d8ecf9;}
+.srs-btn-review{border-color:rgba(29,158,117,.25);background:var(--green-bg);}
+.srs-btn-review:hover:not(:disabled){border-color:var(--green);background:#c5e8d9;}
+.srs-btn-icon{font-size:20px;margin-bottom:10px;}
+.srs-btn-label{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.srs-btn-sub{font-size:11px;color:var(--muted);}
+
+/* ── AUDIO ── */
+.audio-btn{
+  background:transparent;border:0.5px solid var(--border);
+  border-radius:20px;padding:3px 10px;font-size:13px;cursor:pointer;
+  color:var(--muted);transition:all .15s;flex-shrink:0;
+}
+.audio-btn:hover{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);}
+.wc-audio{
+  background:transparent;border:none;font-size:12px;cursor:pointer;
+  color:var(--mid);padding:0;transition:color .15s;
+}
+.wc-audio:hover{color:var(--blue);}
+
+/* ── LEARNING STEP BADGE ── */
+.step-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;padding:2px 8px;border-radius:20px;margin-bottom:10px;
+  background:var(--amber-bg);color:var(--amber-text);border:0.5px solid var(--amber);
+}
+
+/* ── FLASHCARD ── */
+.fc-wrap{perspective:1000px;margin-bottom:20px;cursor:pointer;}
+.fc{
+  width:100%;min-height:220px;position:relative;
+  transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,0,.2,1);
+}
+.fc.flipped{transform:rotateY(180deg);}
+.fc-face{
+  position:absolute;width:100%;min-height:220px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:0.5px solid var(--border);border-radius:var(--r-lg);
+  background:var(--white);padding:32px 28px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.fc-back{transform:rotateY(180deg);}
+.fc-front-hint{font-size:11px;color:var(--mid);margin-bottom:16px;letter-spacing:.06em;}
+.fc-word{font-size:28px;font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:10px;}
+.fc-tap{font-size:11px;color:var(--mid);margin-top:auto;padding-top:16px;}
+.fc-back-label{font-size:10px;color:var(--mid);letter-spacing:.08em;margin-bottom:12px;}
+.fc-def{font-size:15px;color:var(--ink);line-height:1.7;margin-bottom:8px;}
+.fc-ex{font-size:12px;color:var(--muted);font-style:italic;line-height:1.6;}
+.fc-anki{margin-top:16px;}
+.fc-anki-label{font-size:12px;color:var(--muted);margin-bottom:10px;}
+
+/* ── STUDY TILE STATS ── */
+.tile-stats{font-size:10px;color:var(--muted);margin-top:5px;display:flex;flex-direction:column;gap:2px;}
+.tile-stat-bar{height:3px;background:var(--border);border-radius:2px;margin-top:4px;overflow:hidden;}
+.tile-stat-fill{height:100%;background:var(--green);border-radius:2px;transition:width .3s;}
+
+/* ── ANKI RATING ── */
+.anki-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.anki-btn{
+  flex:1;min-width:70px;padding:10px 8px;font-family:var(--font);font-size:11px;font-weight:600;
+  border-radius:var(--r);cursor:pointer;border:none;transition:all .15s;line-height:1.3;text-align:center;
+}
+.anki-again{background:var(--red-bg);color:#A32D2D;border:0.5px solid var(--red);}
+.anki-again:hover{background:#f9d5d5;}
+.anki-hard{background:var(--amber-bg);color:var(--amber-text);border:0.5px solid var(--amber);}
+.anki-hard:hover{background:#f5e4c5;}
+.anki-good{background:var(--blue-bg);color:var(--blue-text);border:0.5px solid var(--blue);}
+.anki-good:hover{background:#cde4f8;}
+.anki-easy{background:var(--green-bg);color:var(--green-text);border:0.5px solid var(--green);}
+.anki-easy:hover{background:#c5ead9;}
+.anki-label{font-size:10px;display:block;opacity:.75;margin-top:2px;font-weight:400;}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:48px 24px;border:0.5px dashed var(--border);border-radius:var(--r-lg);margin-top:20px;}
+.empty-icon{font-size:24px;margin-bottom:10px;}
+.empty-title{font-size:15px;font-weight:700;margin-bottom:4px;}
+.empty-sub{font-size:12px;color:var(--muted);}
+
+/* ── API NOTICE ── */
+.api-notice{border:0.5px solid var(--amber);border-radius:var(--r);padding:12px 16px;background:var(--amber-bg);margin-bottom:14px;}
+.api-notice p{font-size:12px;color:var(--ink2);line-height:1.8;margin-bottom:8px;}
+.api-notice a{color:var(--blue);}
+
+/* ── COLLAPSIBLE GROUPS ── */
+.date-header{cursor:pointer;user-select:none;}
+.date-header:hover{opacity:.85;}
+.grp-arrow{font-size:11px;color:var(--mid);width:14px;display:inline-block;flex-shrink:0;transition:transform .2s;}
+.grp-name{font-size:14px;font-weight:700;color:var(--ink);border-bottom:1px dashed transparent;transition:border-color .15s;cursor:text;}
+.grp-name:hover{border-bottom-color:var(--blue);}
+.grp-name-inp{display:inline;width:auto;min-width:80px;padding:1px 5px;font-size:14px;font-weight:700;height:auto;border-radius:4px;}
+.grp-body{overflow:hidden;transition:opacity .2s;}
+.grp-body.grp-collapsed{display:none;}
+.btn-move{background:transparent;border:0.5px solid var(--border);color:var(--mid);font-family:var(--font);font-size:11px;padding:3px 7px;border-radius:var(--r);cursor:pointer;transition:all .15s;flex-shrink:0;}
+.btn-move:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-bg);}
+#move-panel{display:none;position:fixed;z-index:400;background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);box-shadow:0 4px 24px rgba(0,0,0,0.13);padding:6px;min-width:200px;max-width:280px;max-height:280px;overflow-y:auto;}
+.move-hdr{font-size:10px;color:var(--muted);padding:4px 8px 8px;border-bottom:0.5px solid var(--border);margin-bottom:4px;}
+.move-opt{padding:8px 10px;font-size:13px;cursor:pointer;border-radius:var(--r);transition:background .12s;line-height:1.4;}
+.move-opt:hover{background:var(--bg2);}
+.move-opt-name{font-weight:600;color:var(--ink);}
+.move-opt-meta{font-size:10px;color:var(--muted);}
+
+/* ── LINKED WORD CARDS ── */
+.word-card.linked{border-left:3px solid var(--blue);padding-left:13px;}
+.set-tile.linked-tile{border-left:3px solid var(--blue);}
+.set-tile.linked-tile .tile-link{font-size:9px;color:var(--blue);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* ── BATCH SCREEN ── */
+.batch-screen{text-align:center;padding:48px 24px;}
+.batch-big{font-size:32px;font-weight:700;margin-bottom:8px;}
+.batch-sub{font-size:13px;color:var(--muted);margin-bottom:6px;}
+.batch-progress{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:20px 0;}
+.batch-dot{width:10px;height:10px;border-radius:50%;background:var(--border);}
+.batch-dot.done{background:var(--green);}
+.batch-dot.active{background:var(--blue);}
+.rest-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:20px 0;text-align:left;}
+.rest-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r);padding:10px 14px;}
+.rest-word{font-size:13px;font-weight:600;margin-bottom:2px;}
+.rest-def{font-size:11px;color:var(--muted);}
+
+/* ── GUESS GAME ── */
+.g-word{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 4px;}
+.g-cell{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:34px;font-size:15px;font-weight:600;
+  border-bottom:2px solid var(--border);color:var(--ink);text-transform:uppercase;
+  transition:all .15s;
+}
+.g-cell.g-hint{color:var(--blue);border-bottom-color:var(--blue);}
+.g-cell.g-correct{color:var(--green);border-bottom-color:var(--green);}
+.g-space{display:inline-block;width:14px;}
+.g-keyboard{display:flex;flex-direction:column;gap:6px;align-items:center;}
+.g-krow{display:flex;gap:5px;}
+.g-key{
+  width:34px;height:38px;font-family:var(--font);font-size:12px;font-weight:500;
+  border:0.5px solid var(--border);border-radius:var(--r);
+  background:var(--white);color:var(--ink);cursor:pointer;
+  transition:all .12s;text-transform:uppercase;
+}
+.g-key:hover:not(:disabled){background:var(--blue-bg);border-color:var(--blue);color:var(--blue-text);}
+.g-key:disabled{cursor:default;}
+.g-key-done{background:var(--green-bg)!important;border-color:var(--green)!important;color:var(--green-text)!important;}
+.g-key-wrong{background:var(--red-bg)!important;border-color:var(--red)!important;color:var(--red-text)!important;opacity:.6;}
+
+/* ── RESP ── */
+@media(max-width:680px){
+  .wrap{padding:0 14px 60px;}
+  .add-grid{grid-template-columns:1fr;}
+  .add-panel{border-right:none;border-bottom:0.5px solid var(--border);}
+  .add-panel:last-child{border-bottom:none;}
+  .logo-wrap{min-width:unset;}
+  .nav-btn{padding:0 12px;font-size:11px;}
+  .test-para-box{padding:18px 16px;}
+  .srs-dash{grid-template-columns:1fr 1fr;}
+  .srs-stat:nth-child(2){border-right:none;}
+  .srs-stat:nth-child(3){border-top:0.5px solid var(--border);}
+  .srs-stat:last-child{border-top:0.5px solid var(--border);}
+  .srs-actions{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="logo-wrap" onclick="goTab('vocab')">
+    <div>
+      <div class="logo-main">Shuu Brain</div>
+      <div class="logo-sub">vocabulary space</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nav-btn on" data-tab="vocab">Vocab</button>
+    <button class="nav-btn" data-tab="add">Add Words</button>
+    <button class="nav-btn" data-tab="study">Study</button>
+    <button class="nav-btn" data-tab="test">Test</button>
+  </nav>
+  <div class="hdr-right">
+    <span class="word-count" id="wc"></span>
+    <div class="due-pill" id="due-pill" onclick="goTab('study')">↻ <span id="due-txt"></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ══════════ VOCAB ══════════ -->
+<div id="tab-vocab" class="tab on">
+  <div class="sec-hdr" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div>
+      <div class="sec-title">Your words,<br><em>collected.</em></div>
+    </div>
+    <div class="sec-note" id="v-meta"></div>
+  </div>
+  <div class="v-toolbar">
+    <input class="v-search" id="v-search" placeholder="Search words…" oninput="renderVocab()" autocomplete="off">
+    <button class="sort-btn" data-s="g-asc" onclick="setSort(this,'g-asc')">Earliest</button>
+    <button class="sort-btn on" data-s="g-desc" onclick="setSort(this,'g-desc')">Latest</button>
+    <button class="sort-btn" data-s="az" onclick="setSort(this,'az')">A→Z</button>
+    <button class="sort-btn" data-s="za" onclick="setSort(this,'za')">Z→A</button>
+  </div>
+  <div id="v-list"></div>
+</div>
+
+<!-- ══════════ ADD ══════════ -->
+<div id="tab-add" class="tab">
+  <div class="sec-hdr">
+    <div class="sec-title">Add<br><em>words.</em></div>
+    <div class="sec-note">look up · or paste your list</div>
+  </div>
+
+  <div class="api-setup" id="api-setup-box">
+    <details>
+      <summary>⚙ AI sentence checking — setup (once)</summary>
+      <div class="api-notice" style="margin-top:12px;">
+        <p>
+          To use <strong>Write a Sentence</strong> and word lookup fallback, you need a free <strong>OpenRouter</strong> API key.<br>
+          1. Go to <a href="https://openrouter.ai" target="_blank">openrouter.ai</a> → Sign up (free)<br>
+          2. Keys → Create a new key<br>
+          3. Paste below — saved only in your browser.
+        </p>
+        <div style="display:flex;gap:8px;">
+          <input class="inp" id="api-key-inp" placeholder="sk-or-v1-…" style="flex:1;" type="password" autocomplete="off">
+          <button class="btn-primary" onclick="saveApiKey()">Save key</button>
+        </div>
+        <div class="sline" id="key-status"></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="add-grid">
+    <div class="add-panel">
+      <div class="ap-num">01 — Lookup</div>
+      <div class="ap-title">Single word</div>
+      <div class="ap-hint">Type any English word — we fetch the definition from the Free Dictionary API, with AI as backup. Cambridge link added automatically.</div>
+      <div style="display:flex;gap:8px;margin-bottom:6px;">
+        <input class="inp" id="lu-inp" placeholder="e.g. enigma" style="flex:1;" autocomplete="off">
+        <button class="btn-primary" id="lu-btn" onclick="doLookup()">Look up →</button>
+      </div>
+      <div class="sline" id="lu-st"></div>
+    </div>
+    <div class="add-panel">
+      <div class="ap-num">02 — Bulk</div>
+      <div class="ap-title">Paste your list</div>
+      <div class="ap-hint">
+        One line per word: <code>word / type / definition</code><br>
+        Types: <code>n</code> <code>v</code> <code>a</code> <code>adv</code> <code>phrase</code><br>
+        Word only → auto-looked up. Start with a <code>https://…</code> URL → saved as source link.<br>
+        Words added within <strong>3 minutes</strong> go into the same group.
+      </div>
+      <textarea class="ta" id="bulk-inp" placeholder="https://source.com  ← optional&#10;blunder / n / a stupid careless mistake&#10;topple over / v / became unsteady, fall&#10;enigma   ← auto lookup"></textarea>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="doBulk()">Add all →</button>
+        <span class="sline" id="bulk-st" style="margin-top:0;"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STUDY ══════════ -->
+<div id="tab-study" class="tab">
+
+  <div id="study-home">
+    <div class="sec-hdr">
+      <div class="sec-title">Study.<br><em>Spaced repetition.</em></div>
+    </div>
+
+    <!-- Stats dashboard -->
+    <div class="srs-dash" id="srs-dash">
+      <div class="srs-stat">
+        <div class="srs-num" id="dash-new">0</div>
+        <div class="srs-lbl">new today</div>
+      </div>
+      <div class="srs-stat">
+        <div class="srs-num" id="dash-due">0</div>
+        <div class="srs-lbl">due for review</div>
+      </div>
+      <div class="srs-stat">
+        <div class="srs-num" id="dash-known">0</div>
+        <div class="srs-lbl">total learned</div>
+      </div>
+      <div class="srs-stat srs-stat-limit">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="srs-num" id="dash-limit-val" onclick="editLimit()" title="Click to edit">10</div>
+          <span style="font-size:10px;color:var(--mid);cursor:pointer;" onclick="editLimit()">✎</span>
+        </div>
+        <div class="srs-lbl">new/day limit</div>
+      </div>
+    </div>
+
+    <!-- Two main action buttons -->
+    <div class="srs-actions" id="srs-actions">
+      <button class="srs-btn srs-btn-new" id="btn-learn-new" onclick="startLearnNew()">
+        <div class="srs-btn-icon">✦</div>
+        <div class="srs-btn-label">Learn New</div>
+        <div class="srs-btn-sub" id="btn-new-sub">0 remaining today</div>
+      </button>
+      <button class="srs-btn srs-btn-review" id="btn-review-due" onclick="startReviewDue()">
+        <div class="srs-btn-icon">↻</div>
+        <div class="srs-btn-label">Review Due</div>
+        <div class="srs-btn-sub" id="btn-due-sub">0 cards</div>
+      </button>
+    </div>
+
+    <div class="sets-label" style="margin-top:32px;">ALL GROUPS</div>
+    <div id="sets-grid" class="sets-grid"></div>
+  </div>
+
+  <div id="study-screen" style="display:none;">
+    <div class="study-top">
+      <button class="btn btn-sm" onclick="exitStudy()">← Back</button>
+      <span class="study-name" id="s-name"></span>
+      <div class="prog-track"><div class="prog-fill" id="s-prog" style="width:0%"></div></div>
+      <span class="prog-lbl" id="s-lbl"></span>
+    </div>
+    <div id="retry-area"></div>
+    <div id="q-area"></div>
+    <div id="rv-area"></div>
+  </div>
+
+  <div id="study-done" style="display:none;">
+    <div class="complete-wrap">
+      <div class="complete-big" id="done-big">All done.</div>
+      <div class="complete-sub" id="done-sub"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="exitStudy()">Back →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TEST ══════════ -->
+<div id="tab-test" class="tab">
+  <div class="sec-hdr">
+    <div class="sec-title">Test<br><em>yourself.</em></div>
+    <div class="sec-note">words you've studied · 70%+ remembered</div>
+  </div>
+
+  <div id="test-home">
+    <!-- ① Fill in Blank -->
+    <div class="sets-label" style="margin-bottom:12px;">① FILL IN THE BLANK</div>
+    <div id="fill-pool-info" style="margin-bottom:16px;"></div>
+
+    <!-- ② AI Paragraph -->
+    <div class="sets-label" style="margin:28px 0 12px;">② READ AN AI PARAGRAPH</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Groups with a source link are excluded — go read that article instead.</div>
+    <div id="para-group-list" class="sets-grid" style="margin-bottom:16px;"></div>
+    <div id="test-out" style="display:none;">
+      <div class="sline" id="test-st" style="margin:8px 0;"></div>
+      <div class="test-para-box"><div class="test-para" id="test-para"></div></div>
+      <div class="test-wordlist" id="test-wl"></div>
+      <button class="btn" style="margin-top:12px;" onclick="regenPara()">Regenerate ↻</button>
+    </div>
+  </div>
+
+  <!-- Fill session -->
+  <div id="fill-session" style="display:none;">
+    <div class="study-top">
+      <button class="btn btn-sm" onclick="exitFill()">← Back</button>
+      <span class="study-name" id="fill-name"></span>
+      <div class="prog-track"><div class="prog-fill" id="fill-prog" style="width:0%"></div></div>
+      <span class="prog-lbl" id="fill-lbl"></span>
+    </div>
+    <div id="fill-q-area"></div>
+  </div>
+  <div id="fill-done" style="display:none;">
+    <div class="complete-wrap">
+      <div class="complete-big">Practice done ✓</div>
+      <div class="complete-sub" id="fill-done-sub"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn" onclick="repeatFill()">Try again</button>
+        <button class="btn-primary" onclick="exitFill()">Back →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+<div id="move-panel"></div>
+
+<script>
+// ── HELPERS ──────────────────────────────────────────────────────
+const TM={n:'noun',v:'verb',a:'adjective',adj:'adjective',adv:'adverb',phrase:'phrase',noun:'noun',verb:'verb',adjective:'adjective',adverb:'adverb'};
+const nPos=s=>TM[(s||'').trim().toLowerCase()]||s.trim().toLowerCase()||'word';
+function ptag(pos){
+  const m={noun:'t-noun',verb:'t-verb',adjective:'t-adjective',adverb:'t-adv',phrase:'t-phrase'};
+  return `<span class="tag ${m[pos]||'t-other'}">${pos||'word'}</span>`;
+}
+const td=()=>new Date().toISOString().slice(0,10);
+function fmtD(d){const[y,mo,dd]=d.split('-');const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return `${parseInt(dd)} ${m[parseInt(mo)-1]} ${y}`;}
+function fmtDT(g){
+  let s=fmtD(g.date);
+  if(g.createdAt){const t=new Date(g.createdAt);const h=String(t.getHours()).padStart(2,'0');const mn=String(t.getMinutes()).padStart(2,'0');s+=` · ${h}:${mn}`;}
+  return s;
+}
+const addDays=(d,n)=>{const dt=new Date(d);dt.setDate(dt.getDate()+n);return dt.toISOString().slice(0,10);}
+const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=0|Math.random()*(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;}
+const esc=s=>(s||'').replace(/'/g,"\\'");
+const escH=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const safeH=u=>{try{return new URL(u).hostname;}catch{return u.slice(0,30);}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ss=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
+
+// ── COLLAPSIBLE GROUPS ───────────────────────────────────────────
+const collapsedGrps=new Set();
+function toggleGroup(gid){
+  if(collapsedGrps.has(gid))collapsedGrps.delete(gid);
+  else collapsedGrps.add(gid);
+  renderVocab();
+}
+
+// ── GROUP RENAME ──────────────────────────────────────────────────
+function startRename(gid){
+  const span=document.getElementById('gn-'+gid);if(!span)return;
+  const g=DB.groups.find(g=>g.id===gid);
+  const cur=escH(g?.name||(g?.words[0]?.word)||'');
+  span.innerHTML=`<input class="inp grp-name-inp" id="gni-${esc(gid)}" value="${cur}"
+    onclick="event.stopPropagation()"
+    onblur="finishRename('${esc(gid)}')"
+    onkeydown="if(event.key==='Enter')this.blur();if(event.key==='Escape')this.blur();">`;
+  const inp=document.getElementById('gni-'+gid);
+  if(inp){inp.focus();inp.select();}
+}
+function finishRename(gid){
+  const inp=document.getElementById('gni-'+gid);if(!inp)return;
+  const name=inp.value.trim();
+  const g=DB.groups.find(g=>g.id===gid);
+  if(g){g.name=name;sDB();}
+  renderVocab();
+}
+
+// ── MOVE WORDS ────────────────────────────────────────────────────
+function showMove(gid,word,evt){
+  evt.stopPropagation();
+  const panel=document.getElementById('move-panel');
+  const others=DB.groups.filter(g=>g.id!==gid);
+  if(!others.length){panel.style.display='none';return;}
+  panel.innerHTML=`<div class="move-hdr">Move "${word}" to:</div>`+
+    others.map(g=>{
+      const nm=escH(g.name||(g.words[0]?.word)||'');
+      return `<div class="move-opt" onclick="moveWordTo('${esc(gid)}','${esc(word)}','${esc(g.id)}')">
+        <div class="move-opt-name">${nm}</div>
+        <div class="move-opt-meta">${fmtDT(g)} · ${g.words.length} words</div>
+      </div>`;
+    }).join('');
+  const btn=evt.currentTarget||evt.target;
+  const r=btn.getBoundingClientRect();
+  panel.style.display='block';
+  panel.style.top=(r.bottom+6+window.scrollY)+'px';
+  panel.style.left=Math.max(8,Math.min(r.left,window.innerWidth-292))+'px';
+}
+function moveWordTo(fromGid,word,toGid){
+  const from=DB.groups.find(g=>g.id===fromGid);
+  const to=DB.groups.find(g=>g.id===toGid);
+  if(!from||!to)return;
+  const wi=from.words.findIndex(w=>w.word===word);
+  if(wi===-1)return;
+  const[moved]=from.words.splice(wi,1);
+  to.words.push(moved);
+  if(!from.words.length)DB.groups=DB.groups.filter(g=>g.id!==fromGid);
+  document.getElementById('move-panel').style.display='none';
+  sDB();renderVocab();
+}
+document.addEventListener('click',()=>{const p=document.getElementById('move-panel');if(p)p.style.display='none';});
+
+// ── DB ────────────────────────────────────────────────────────────
+let DB={groups:[]};
+const sDB=()=>{try{localStorage.setItem('sb-db',JSON.stringify(DB));}catch(e){}};
+function lDB(){try{const r=localStorage.getItem('sb-db');if(r){const d=JSON.parse(r);if(d.groups?.length)DB=d;}}catch(e){}}
+const aw=()=>{const ws=[];DB.groups.forEach(g=>g.words.forEach(w=>ws.push({...w,gId:g.id,gDate:g.date,gLink:g.link,gStudied:g.studied||false})));return ws;};
+
+function gStudied(g){return g.studied===true;}
+
+function seedPreset(){
+  if(DB.groups.length)return migratePreset();
+  localStorage.setItem('sb-preset-v','3');
+  const W=(word,pos,def,ex)=>({word,pos,def,ex:ex||'',audioUrl:'',studied:false,nextReview:null});
+  const t=td(); // today's date
+  const groups=[
+    {name:'precarity',date:t,link:null,words:[
+      W('precarity','noun','The state of being uncertain or likely to get worse','The pandemic increased the precarity of freelance workers.'),
+      W('meritocratic','adjective','Based on a system where success is earned through talent and effort','The company claims to be meritocratic.'),
+      W('perpetual','adjective','Continuing forever or for a very long time, without stopping','She lived in a perpetual state of worry.'),
+      W('scrutinising','verb','The act of examining something carefully in minute detail, finding flaws','The editor spent hours scrutinising the manuscript.'),
+      W('hedonism','noun','The belief that pleasure and happiness are the most important goals in life','A life of hedonism caught up with him eventually.'),
+    ]},
+    {name:'eudaimonic wellbeing',date:t,link:null,words:[
+      W('eudaimonic wellbeing','noun','A feeling of deep purpose, meaning, and flourishing in life','Volunteering gave her a deep sense of eudaimonic wellbeing.'),
+      W('crux','noun','The most important or decisive point of an issue, argument, or problem — the gist','The crux of the argument was fairness.'),
+      W('cognitive behavioural therapy','noun','A psychological treatment that helps people change unhelpful thinking and behaviour patterns','CBT helped her manage anxiety.'),
+      W('pertinent','adjective','Having a precise, logical, or direct relevance to the matter at hand','Please keep your questions pertinent.'),
+      W('vertigo','noun','A type of dizziness where things seem to spin around you','She felt vertigo standing at the cliff edge.'),
+      W('hoax','noun','A plan to deceive someone, such as telling the police there is a bomb when there is not','The bomb threat turned out to be a cruel hoax.'),
+      W('enigma','noun','Someone or something mysterious and very difficult to understand','His motivation remained an enigma.'),
+      W('larvae','noun','The young, worm-like form of an insect before it becomes an adult','The pond was full of mosquito larvae.'),
+    ]},
+    {name:'primitive',date:t,link:null,words:[
+      W('primitive','adjective','Something belonging to the earliest stages of development; very basic','The tribe used primitive tools made of stone.'),
+      W('draughtsman','noun','An engineering or architectural technician who makes detailed technical drawings','The draughtsman drafted the blueprints for the bridge.'),
+      W('tenuous','adjective','Something extremely thin, weak, or flimsy — not strongly based','His argument rested on a tenuous connection.'),
+      W('testosterone','noun','The primary male sex hormone','High testosterone levels are linked to competitiveness.'),
+      W('repertoire','noun','All the songs, plays, or works a person knows and is ready to perform','The guitarist had an impressive repertoire.'),
+      W('ornithologist','noun','A zoologist who scientifically studies birds','The ornithologist observed migratory patterns.'),
+      W('avian music','noun','The songs and calls produced by birds','The forest was full of complex avian music.'),
+      W('cascade','noun','A waterfall; or to flow in a large, fast stream','Water began to cascade over the rocks.'),
+      W('sedentary','adjective','Doing or requiring a lot of sitting and very little physical activity','A sedentary lifestyle increases health risks.'),
+    ]},
+    {name:'blunder',date:t,link:null,words:[
+      W('blunder','noun','A stupid or careless mistake','Sending the email to the wrong person was a terrible blunder.'),
+      W('topple over','verb','To become unsteady and fall down','The tall stack of books began to topple over.'),
+      W('regime','noun','A government, especially one with strict control — not to be confused with regimen','Citizens protested the oppressive regime.'),
+      W('sanction','noun','An official order taken against a country in order to make it obey international law','The UN imposed economic sanctions.'),
+      W('capitulate','verb','To accept military defeat or give in to demands','The city finally had to capitulate.'),
+      W('retaliate','verb','To harm someone because they have done something harmful to you','The country threatened to retaliate.'),
+      W('dismantle','verb','To take a machine apart, or to get rid of a system or organisation','They voted to dismantle the old committee.'),
+      W('pliant','adjective','Easily influenced or controlled by other people','The dictator preferred pliant advisors.'),
+      W('catastrophe','noun','A sudden event that causes very great trouble or destruction','The oil spill was an environmental catastrophe.'),
+      W('rein in','phrase','To limit, control, or slow down something that is running wild','The coach had to rein in his players.'),
+      W('trickle down','phrase','The idea that benefits given to the top will eventually spread to benefit those at the bottom','Critics argue wealth does not trickle down.'),
+      W('trickle','verb','To flow, fall, or arrive slowly in a small steady stream, little by little','News began to trickle out.'),
+      W('vernacular','noun','The native, everyday language spoken by ordinary people in a specific region or group','The poet wrote in the local vernacular.'),
+      W('bravura','noun','Impressive technical skill shown in an artistic performance or work','Her bravura performance left the audience speechless.'),
+      W('kafkaesque','adjective','Marked by surreal, bureaucratic, or nightmarish absurdity, characteristic of Kafka\'s writing','Renewing his passport was a kafkaesque experience.'),
+      W('arbitrary','adjective','Based on random choice or personal whim, rather than any reason or system','The decision seemed completely arbitrary.'),
+    ]},
+    {name:'arbitrary',date:t,link:null,words:[
+      W('arbitrary','adjective','Based on random choice or personal whim, rather than any reason or system','The decision seemed completely arbitrary.'),
+      W('poster child','noun','A person or thing that perfectly embodies or represents a specific cause, movement, or quality','She became the poster child for resilience.'),
+      W('agile','adjective','Able to move quickly and easily; mentally quick and adaptable','An agile mind solves problems faster.'),
+    ]},
+    {name:'endeavor',date:t,link:'https://www.newyorker.com/culture/on-television/the-stories-that-tv-tells-about-online-sex-work',words:[
+      W('endeavor','noun','An effort or attempt to do something','Her greatest endeavor was writing the novel.'),
+      W('voyeur','noun','Someone who gets pleasure from secretly watching others, especially in private situations','The film portrays the internet as a voyeur culture.'),
+      W('alarmism','noun','Intentionally showing only the bad and dangerous aspects of a situation in order to worry people','Critics accused the report of alarmism.'),
+      W('vocation','noun','A type of work you feel strongly suited to and called to give all your energy to','Teaching was more than a job — it was her vocation.'),
+      W('anemic','adjective','Lacking strength, energy, or vitality; weak and ineffective','The plan received an anemic response.'),
+      W('peril','noun','Great danger','I never felt that my life was in peril.'),
+      W('stint','noun','A fixed or limited period of time spent doing a particular job or activity','She did a two-year stint as a journalist.'),
+      W('fledgling','adjective','New and not yet fully developed','The fledgling company had only five employees.'),
+      W('pessimism','noun','Emphasising or focusing on the bad part of a situation rather than the good','His pessimism made collaboration difficult.'),
+      W('hermetic','adjective','A group that is hermetic rarely communicates with those outside it','The village was hermetic and suspicious of strangers.'),
+      W('denunciation','noun','Public criticism or condemnation of something or someone','The speech was a fierce denunciation of corruption.'),
+      W('hoary','adjective','Very old and familiar and therefore no longer interesting or funny','The hoary joke fell flat with the audience.'),
+      W('exemplify','verb','To be or give a typical example of something','Her work exemplifies dedication to craft.'),
+      W('espouse','verb','To become involved with or support an activity or opinion','He had long espoused equal rights.'),
+      W('squander','verb','To waste money, supplies, or opportunities by not using them to your advantage','She squandered her inheritance in a year.'),
+      W('interiority','noun','The quality of inner emotional and mental life; what goes on inside a person','The novel is celebrated for its rich interiority.'),
+      W('dwindle','verb','To become smaller in size, amount, or fewer in number','Support for the policy began to dwindle.'),
+      W('wayward','adjective','Doing only what you want and changing behaviour in a way that is difficult to control','The wayward student skipped class regularly.'),
+      W('portend','verb','To be a sign that something bad is likely to happen in the future','Dark clouds portend a coming storm.'),
+      W('impend','verb','If an unpleasant event impends, it is going to happen very soon','A sense of impending doom filled the room.'),
+    ]},
+    {name:'condemnation',date:t,link:null,words:[
+      W('condemnation','noun','A statement or action expressing very strong disapproval of something','The condemnation from world leaders was swift.'),
+      W('repercussions','noun','Unintended negative consequences that happen as a result of an event','The scandal had serious repercussions for her career.'),
+      W('sanction','noun','An official order taken against a country in order to make it obey international law','The UN imposed further sanctions.'),
+      W('intensify','verb','To become stronger, more extreme, or more serious','The storm began to intensify overnight.'),
+      W('anomaly','noun','Something that deviates from what is standard, normal, or expected','The result was an anomaly that baffled scientists.'),
+    ]},
+    {name:'consummate',date:t,link:null,words:[
+      W('consummate','adjective','Showing great skill and being perfect in every way','She was a consummate professional.'),
+      W('boisterous','adjective','Noisy, energetic, and cheerful','The boisterous crowd cheered at the goal.'),
+      W('interrogation','noun','Formal or intense questioning of someone','The suspect endured hours of interrogation.'),
+      W('maternal','adjective','Relating to or characteristic of a mother; motherly','She felt a strong maternal instinct.'),
+      W('beguiling','adjective','Charming and attractive in a deceptive or mysterious way','The beguiling stranger caught everyone\'s attention.'),
+      W('slanted','adjective','Presenting information with a bias toward a particular point of view','The article was slanted in favour of one side.'),
+      W('susceptible','adjective','Easily influenced, affected, or harmed by something','Children are more susceptible to colds.'),
+      W('incursion','noun','A sudden attack or invasion into a place or territory','The border incursion triggered a diplomatic crisis.'),
+      W('supplant','verb','To take the place of someone or something, especially by force or strategy','Streaming began to supplant traditional TV.'),
+    ]},
+    {name:'deputy',date:t,link:'https://www.newyorker.com/magazine/2026/06/01/how-prepared-are-we-for-a-public-health-emergency',words:[
+      W('deputy','noun','A person appointed as a substitute for another, empowered to act for them','As the deputy store manager, he is able to fire staff.'),
+      W('rodent','noun','A mammal with large front teeth used for gnawing, such as a rat or mouse','The rodent gnawed through the wiring in the wall.'),
+      W('waft into','phrase','To move or carry something gently through the air, as if floating','The smell of coffee wafted into the room.'),
+      W('interior','noun','The inside part of something; also the inland part of a country','The interior of the cathedral was breathtaking.'),
+      W('syndicate','noun','A group of people or organisations that combine together for a shared purpose','The crime syndicate controlled the entire district.'),
+      W('pledge','verb','To make a serious promise or commitment to do something','She pledged to donate half her salary to charity.'),
+      W('allegiance','noun','Loyalty and commitment to a group, country, or cause','The soldiers swore allegiance to their nation.'),
+      W('spangled','adjective','Covered with small, bright, sparkling objects or spots','She wore a spangled dress that caught the light.'),
+      W('fascism','noun','A far-right authoritarian ideology that places the nation above the individual and suppresses opposition','The rise of fascism in the 1930s led to catastrophic war.'),
+      W('bulwark','noun','A person, institution, or thing that acts as a strong defence or protection','Free speech is a bulwark against tyranny.'),
+      W('ruminate','verb','To think deeply and carefully about something for a long time','She sat quietly, ruminating on what had gone wrong.'),
+      W('wistful','adjective','Having or showing a feeling of vague longing or regret for something in the past','He gave a wistful smile when they mentioned his hometown.'),
+      W('skein','noun','A loosely coiled length of yarn or thread; also a tangled or complicated arrangement','She unravelled the skein of wool carefully.'),
+      W('compatriots','noun','People from the same country as you; fellow citizens','She celebrated with her compatriots after the victory.'),
+    ]},
+    {name:'incarcerate',date:t,link:'https://www.theguardian.com/us-news/ng-interactive/2026/jun/11/oklahoma-state-penitentiary-dungeon-tombs-prisoners',words:[
+      W('incarcerate','verb','To put or keep someone in prison','The court decided to incarcerate him for ten years.'),
+      W('vermin','noun','Small animals and insects that are harmful and difficult to control in large numbers','The old warehouse was infested with vermin.'),
+      W('prominent','adjective','Very well known and important; sticking out so as to be easily noticed','She was a prominent figure in the civil rights movement.'),
+      W('squalor','noun','The condition of being extremely dirty and unpleasant, often caused by poverty','The prisoners were forced to live in squalor.'),
+      W('exacerbate','verb','To make something that is already bad even worse','The drought was exacerbated by poor water management.'),
+      W('edifice','noun','A large, impressive building','The old courthouse was an imposing edifice of marble.'),
+    ]},
+  ];
+  groups.forEach(g=>DB.groups.push({id:uid(),date:g.date,link:g.link||null,name:g.name||'',studied:false,words:g.words}));
+  sDB();
+}
+
+// Migrate: fix scrambled old data or add missing new groups
+function migratePreset(){
+  // Detect scrambled data: if we have >10 groups OR groups without proper names, do a full reset
+  const PRESET_VERSION=3; // bump this to force a reseed
+  const savedVersion=parseInt(localStorage.getItem('sb-preset-v')||'0',10);
+  if(savedVersion<PRESET_VERSION){
+    // Full clean reseed — wipe and rebuild
+    DB.groups=[];
+    localStorage.setItem('sb-preset-v',String(PRESET_VERSION));
+    seedPreset(); // seedPreset now runs fresh since DB.groups is empty
+    return;
+  }
+  // Soft migration: add group 9 second-article words if missing
+  const newG9Words=['waft into','interior','syndicate','pledge','allegiance','spangled','fascism','bulwark','ruminate','wistful','skein','compatriots'];
+  const g9=DB.groups.find(g=>g.name==='deputy'||g.words.find(w=>w.word==='deputy'));
+  if(g9){
+    const defs={
+      'waft into':['phrase','To move or carry something gently through the air, as if floating','The smell of coffee wafted into the room.'],
+      'interior':['noun','The inside part of something; also the inland part of a country','The interior of the cathedral was breathtaking.'],
+      'syndicate':['noun','A group of people or organisations combined for a shared purpose','The crime syndicate controlled the entire district.'],
+      'pledge':['verb','To make a serious promise or commitment to do something','She pledged to donate half her salary to charity.'],
+      'allegiance':['noun','Loyalty and commitment to a group, country, or cause','The soldiers swore allegiance to their nation.'],
+      'spangled':['adjective','Covered with small, bright, sparkling objects or spots','She wore a spangled dress that caught the light.'],
+      'fascism':['noun','A far-right authoritarian ideology that suppresses opposition and places the nation above the individual','The rise of fascism in the 1930s led to catastrophic war.'],
+      'bulwark':['noun','Something that acts as a strong defence or protection','Free speech is a bulwark against tyranny.'],
+      'ruminate':['verb','To think deeply and carefully about something for a long time','She sat quietly, ruminating on what had gone wrong.'],
+      'wistful':['adjective','Having a feeling of vague longing or regret for something in the past','He gave a wistful smile when they mentioned his hometown.'],
+      'skein':['noun','A loosely coiled length of yarn; also a tangled or complicated arrangement','She unravelled the skein of wool carefully.'],
+      'compatriots':['noun','People from the same country as you; fellow citizens','She celebrated with her compatriots after the victory.'],
+    };
+    newG9Words.forEach(word=>{
+      if(!g9.words.find(w=>w.word===word)){
+        const[pos,def,ex]=defs[word];
+        g9.words.push({word,pos,def,ex,audioUrl:'',studied:false,nextReview:null});
+      }
+    });
+  }
+  // Add group 10 if missing
+  if(!DB.groups.find(g=>g.words.find(w=>w.word==='incarcerate'))){
+    DB.groups.push({id:uid(),date:t,link:'https://www.theguardian.com/us-news/ng-interactive/2026/jun/11/oklahoma-state-penitentiary-dungeon-tombs-prisoners',name:'incarcerate',studied:false,words:[
+      {word:'incarcerate',pos:'verb',def:'To put or keep someone in prison',ex:'The court decided to incarcerate him for ten years.',audioUrl:'',studied:false,nextReview:null},
+      {word:'vermin',pos:'noun',def:'Small animals and insects that are harmful and difficult to control in large numbers',ex:'The old warehouse was infested with vermin.',audioUrl:'',studied:false,nextReview:null},
+      {word:'prominent',pos:'adjective',def:'Very well known and important; sticking out so as to be easily noticed',ex:'She was a prominent figure in the civil rights movement.',audioUrl:'',studied:false,nextReview:null},
+      {word:'squalor',pos:'noun',def:'The condition of being extremely dirty and unpleasant, often caused by poverty',ex:'The prisoners were forced to live in squalor.',audioUrl:'',studied:false,nextReview:null},
+      {word:'exacerbate',pos:'verb',def:'To make something that is already bad even worse',ex:'The drought was exacerbated by poor water management.',audioUrl:'',studied:false,nextReview:null},
+      {word:'edifice',pos:'noun',def:'A large, impressive building',ex:'The old courthouse was an imposing edifice of marble.',audioUrl:'',studied:false,nextReview:null},
+    ]});
+  }
+  sDB();
+}
+
+// ── API KEY ───────────────────────────────────────────────────────
+function getKey(){return localStorage.getItem('sb-key')||'';}
+function saveApiKey(){
+  const k=document.getElementById('api-key-inp').value.trim();
+  if(!k){ss('key-status','Please paste your key first.');return;}
+  localStorage.setItem('sb-key',k);
+  ss('key-status','✓ Key saved! Sentence checking is now enabled.');
+}
+function initKeyUI(){
+  const k=getKey();
+  if(k){
+    ss('key-status','✓ Key loaded from storage.');
+    const inp=document.getElementById('api-key-inp');if(inp)inp.value=k;
+  }
+}
+
+// ── TABS ──────────────────────────────────────────────────────────
+let curSort='g-desc';
+function goTab(t){
+  document.querySelectorAll('.tab').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+t).classList.add('on');
+  document.querySelectorAll('.nav-btn').forEach(b=>{if(b.dataset.tab===t)b.classList.add('on');});
+  if(t==='vocab')renderVocab();
+  if(t==='study')renderStudyHome();
+  if(t==='test'){
+    document.getElementById('fill-session').style.display='none';
+    document.getElementById('fill-done').style.display='none';
+    document.getElementById('test-out').style.display='none';
+    document.getElementById('test-home').style.display='';
+    renderTestHome();
+  }
+}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+function setSort(btn,s){
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');curSort=s;renderVocab();
+}
+
+// ── VOCAB ─────────────────────────────────────────────────────────
+function renderVocab(){
+  const con=document.getElementById('v-list');
+  const q=(document.getElementById('v-search').value||'').toLowerCase().trim();
+  let words=aw();
+  if(q)words=words.filter(w=>w.word.toLowerCase().includes(q)||w.def.toLowerCase().includes(q)||(w.pos||'').toLowerCase().includes(q));
+
+  const total=aw().length;
+  document.getElementById('v-meta').innerHTML=`${DB.groups.length} groups · ${total} words`;
+  document.getElementById('wc').textContent=total+' words';
+
+  if(!words.length){
+    con.innerHTML=`<div class="empty"><div class="empty-icon">${q?'◎':'△'}</div><div class="empty-title">${q?'No results.':'No words yet.'}</div><div class="empty-sub">${q?'Try a different search.':'Add words to get started.'}</div></div>`;
+    return;
+  }
+
+  // Build group index map for tiebreaking (higher index = added later)
+  const gIdx={};DB.groups.forEach((g,i)=>gIdx[g.id]=i);
+  const gTs={};DB.groups.forEach(g=>gTs[g.id]=g.createdAt||g.date);
+  if(curSort==='az')words.sort((a,b)=>a.word.localeCompare(b.word));
+  else if(curSort==='za')words.sort((a,b)=>b.word.localeCompare(a.word));
+  else if(curSort==='g-desc')words.sort((a,b)=>{
+    const dc=b.gDate.localeCompare(a.gDate);
+    if(dc!==0)return dc;
+    const tc=(gTs[b.gId]||'').localeCompare(gTs[a.gId]||'');
+    if(tc!==0)return tc;
+    return (gIdx[b.gId]||0)-(gIdx[a.gId]||0);
+  });
+  else words.sort((a,b)=>{
+    const dc=a.gDate.localeCompare(b.gDate);
+    if(dc!==0)return dc;
+    const tc=(gTs[a.gId]||'').localeCompare(gTs[b.gId]||'');
+    if(tc!==0)return tc;
+    return (gIdx[a.gId]||0)-(gIdx[b.gId]||0);
+  });
+
+  if(curSort==='az'||curSort==='za'){
+    con.innerHTML=words.map(wordCardHTML).join('');
+    return;
+  }
+
+  const gIds=[...new Set(words.map(w=>w.gId))];
+  const grouped={};words.forEach(w=>(grouped[w.gId]=grouped[w.gId]||[]).push(w));
+
+  con.innerHTML=gIds.map(gid=>{
+    const gw=grouped[gid].sort((a,b)=>a.word.localeCompare(b.word)),s=gw[0];
+    const g=DB.groups.find(x=>x.id===gid);
+    const isStudied=g&&g.studied;
+    const isCollapsed=collapsedGrps.has(gid);
+    const grpName=escH(g?.name||(g?.words[0]?.word)||'Group');
+    const studiedBadge=isStudied?`<span class="studied-badge">✓ studied</span>`:'';
+    const linkHtml=s.gLink?`<a class="link-chip" href="${s.gLink}" target="_blank">↗ ${safeH(s.gLink)}</a>`:'';
+    return `<div class="date-group">
+      <div class="date-header" onclick="toggleGroup('${esc(gid)}')">
+        <span class="grp-arrow">${isCollapsed?'▸':'▾'}</span>
+        <span class="grp-name" id="gn-${esc(gid)}" onclick="event.stopPropagation();startRename('${esc(gid)}')">${grpName}</span>
+        <span class="group-date">${fmtDT(g||{date:s.gDate})}</span>
+        <span class="group-count">${gw.length} word${gw.length>1?'s':''}</span>
+        ${studiedBadge}
+        <button class="btn-danger btn-sm" style="margin-left:auto;flex-shrink:0;" onclick="event.stopPropagation();delGroup('${esc(gid)}')" title="Delete whole group">Delete group</button>
+      </div>
+      <div class="grp-body${isCollapsed?' grp-collapsed':''}">
+        ${linkHtml}
+        ${gw.map(wordCardHTML).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function wordCardHTML(w){
+  const cu=`https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent((w.word||'').split(' ')[0])}`;
+  const hasEx=w.ex&&w.ex.length>2&&!w.ex.includes('no example');
+  const audioHtml=w.audioUrl?`<button class="wc-audio" onclick="playAudio('${esc(w.audioUrl)}')" title="Listen">🔊</button>`:'';
+  return `<div class="word-card${w.gLink?' linked':''}">
+    <div class="wc-body">
+      <div class="wc-top">
+        <span class="wc-word">${w.word}</span>
+        ${ptag(w.pos||'word')}
+        ${audioHtml}
+      </div>
+      <div class="wc-def">${w.def||''}</div>
+      ${hasEx?`<div class="wc-ex">"${w.ex}"</div>`:''}
+      <div class="wc-links">
+        <a class="camb" href="${cu}" target="_blank">Cambridge →</a>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0;">
+      <button class="btn-danger" onclick="delWord('${esc(w.gId)}','${esc(w.word)}')" title="Delete">✕</button>
+      <button class="btn-move" onclick="showMove('${esc(w.gId)}','${esc(w.word)}',event)" title="Move to group">⇄</button>
+    </div>
+  </div>`;
+}
+
+function delWord(gid,word){
+  const g=DB.groups.find(g=>g.id===gid);if(!g)return;
+  g.words=g.words.filter(w=>w.word!==word);
+  if(!g.words.length)DB.groups=DB.groups.filter(g=>g.id!==gid);
+  sDB();renderVocab();
+}
+
+function delGroup(gid){
+  const g=DB.groups.find(g=>g.id===gid);
+  if(!g)return;
+  const name=g.name||(g.words[0]?.word)||'this group';
+  if(!confirm(`Delete the entire "${name}" group (${g.words.length} words)? This cannot be undone.`))return;
+  DB.groups=DB.groups.filter(g=>g.id!==gid);
+  sDB();renderVocab();
+}
+
+// ── ADD WORDS ─────────────────────────────────────────────────────
+document.getElementById('lu-inp').addEventListener('keydown',e=>{if(e.key==='Enter')doLookup();});
+
+let sesG=null,sesT=null;
+function getOrMakeGroup(link=null){
+  const now=Date.now();
+  const todayStr=td();
+  if(sesG&&(now-sesG._ts)<3*60*1000){
+    if(sesG.date!==todayStr) sesG.date=todayStr;
+    if(link&&!sesG.link)sesG.link=link;
+    return sesG;
+  }
+  const g={id:uid(),date:todayStr,link:link||null,studied:false,words:[],_ts:now,createdAt:new Date().toISOString()};
+  DB.groups.push(g);sesG=g;
+  clearTimeout(sesT);sesT=setTimeout(()=>sesG=null,3*60*1000);
+  return g;
+}
+
+async function doLookup(){
+  const inp=document.getElementById('lu-inp');
+  const word=inp.value.trim();if(!word)return;
+  const exists=aw().find(w=>w.word.toLowerCase()===word.toLowerCase());
+  if(exists){ss('lu-st',`<span style="color:var(--amber);">"${word}" is already in your vocabulary.</span>`);return;}
+  inp.disabled=true;document.getElementById('lu-btn').disabled=true;
+  ss('lu-st',`<span class="ld"></span><span class="ld"></span><span class="ld"></span> Looking up <em>${word}</em>…`);
+  try{
+    const entry=await fetchWord(word);
+    getOrMakeGroup().words.push(entry);sDB();inp.value='';
+    ss('lu-st',`<span style="color:var(--green);">✓ Added <strong>${entry.word}</strong> (${entry.pos})</span>`);
+  }catch(e){ss('lu-st',`<span style="color:var(--red);">Error: ${e.message}</span>`);}
+  inp.disabled=false;document.getElementById('lu-btn').disabled=false;inp.focus();
+}
+
+async function fetchWord(word){
+  try{
+    const r=await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+    if(r.ok){
+      const d=await r.json();
+      if(Array.isArray(d)&&d[0]){
+        const e=d[0],m=e.meanings?.[0],df=m?.definitions?.[0];
+        // grab first audio URL from phonetics
+        const audioUrl=(e.phonetics||[]).map(p=>p.audio).find(a=>a&&a.length>0)||'';
+        return{word:e.word||word,pos:nPos(m?.partOfSpeech||'word'),def:df?.definition||'',ex:df?.example||'',audioUrl,studied:false,nextReview:null};
+      }
+    }
+  }catch(e){}
+  return aiLookup(word);
+}
+
+async function aiLookup(word){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-6',
+      max_tokens:250,
+      system:'Return ONLY valid JSON, no markdown.',
+      messages:[{role:'user',content:`Return a JSON object for the English word "${word}": {"word":"...","pos":"noun|verb|adjective|adverb|phrase","def":"one clear definition","ex":"one example sentence"}`}]
+    })
+  });
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'AI lookup failed');}
+  const d=await r.json();
+  const raw=(d.content?.[0]?.text||'').replace(/```json|```/g,'').trim();
+  let p;try{p=JSON.parse(raw);}catch(e){throw new Error('Parse error');}
+  return{...p,pos:nPos(p.pos||'word'),studied:false,nextReview:null};
+}
+
+async function doBulk(){
+  const raw=document.getElementById('bulk-inp').value.trim();if(!raw)return;
+  const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+  let link=null,added=0,toLookup=[],errors=[];
+  lines.forEach(line=>{
+    if(/^https?:\/\//i.test(line)){link=line;return;}
+    const parts=line.split('/').map(p=>p.trim());
+    if(parts.length>=3){
+      const word=parts[0],pos=nPos(parts[1]),def=parts.slice(2).join(' / ').trim();
+      if(aw().find(w=>w.word.toLowerCase()===word.toLowerCase())){
+        errors.push(`"${word}" already exists`);return;
+      }
+      const g=getOrMakeGroup(link);
+      g.words.push({word,pos,def,ex:'',studied:false,nextReview:null});added++;
+    } else if(parts.length===1&&parts[0]){
+      if(aw().find(w=>w.word.toLowerCase()===parts[0].toLowerCase()))
+        errors.push(`"${parts[0]}" already exists`);
+      else toLookup.push(parts[0]);
+    } else errors.push(`"${line}" — unclear format`);
+  });
+  if(link&&sesG)sesG.link=link;
+  sDB();
+  ss('bulk-st',`Added ${added}${toLookup.length?`, looking up ${toLookup.length} more…`:'.'} ${errors.length?'· '+errors.join('; '):''}` );
+  for(const word of toLookup){
+    try{const e=await fetchWord(word);getOrMakeGroup(link).words.push(e);added++;sDB();ss('bulk-st',`Added ${added} so far…`);}
+    catch(e){errors.push(`"${word}" failed`);}
+  }
+  ss('bulk-st',`<span style="color:var(--green);">✓ Done — ${added} word${added!==1?'s':''}${errors.length?' · '+errors.length+' issue(s): '+errors.slice(0,2).join('; '):''}.</span>`);
+  if(added)document.getElementById('bulk-inp').value='';
+  renderVocab();
+}
+
+// ── SRS ENGINE (Anki SM-2 spec) ───────────────────────────────────
+// Ease factor stored as integer percentage points (250 = 2.5×)
+// Learning steps: 1m → 10m → 1d  (3 steps per PDF)
+// Hard on step 0: avg of steps 0+1 = (1+10)/2 = 6m
+// Hard on other steps: repeat that step
+// Day boundary: if step crosses midnight, convert to days
+// Look-ahead: show learning cards up to 20min early if nothing else
+
+const SRS_STEPS_MIN=[1,10,1440]; // 1m, 10m, 1day (in minutes)
+const SRS_GRAD_INTERVAL=1;       // days on graduating
+const SRS_HARD_INTERVAL=1.2;     // hard interval multiplier
+const SRS_EASY_BONUS=1.3;        // easy bonus multiplier
+const SRS_INTERVAL_MOD=1.0;      // interval modifier (1.0 = no change)
+const SRS_START_EASE=250;        // default ease = 2.5 → stored as 250
+const SRS_MIN_EASE=130;          // minimum ease = 1.3 → 130
+const SRS_LOOKAHEAD_MIN=20;
+const SRS_TIMER_CAP=60;
+
+// Ease is stored as integer percentage points (250 = 2.5)
+// Converts to multiplier for interval calculations
+function easeMult(ease){return (ease||SRS_START_EASE)/100;}
+
+function srsState(w){
+  if(!w.studied&&!w.nextReview)return 'new';
+  if(w.srsState==='learning')return 'learning';
+  if(w.srsState==='new'&&!w.nextReview)return 'new';
+  return 'review';
+}
+
+function initSRS(w){
+  if(!w.srsFactor||w.srsFactor<1)w.srsFactor=SRS_START_EASE; // migrate old float values
+  else if(w.srsFactor<10)w.srsFactor=Math.round(w.srsFactor*100); // migrate 2.5→250
+  if(!w.srsInterval)w.srsInterval=0;
+  if(w.srsStep===undefined)w.srsStep=0;
+}
+
+function minsUntilMidnight(){
+  const now=new Date();
+  const midnight=new Date(now);midnight.setHours(24,0,0,0);
+  return Math.floor((midnight-now)/60000);
+}
+
+function minutesToNextReview(mins){
+  const minsLeft=minsUntilMidnight();
+  if(mins>minsLeft)return{type:'date',value:addDays(td(),1)};
+  return{type:'time',value:new Date(Date.now()+mins*60000).toISOString()};
+}
+
+// Days card is overdue (0 if not overdue)
+function daysOverdue(w){
+  if(!w.nextReview)return 0;
+  const todayMs=new Date(td()).setHours(0,0,0,0);
+  const dueMs=new Date(w.nextReview).setHours(0,0,0,0);
+  return Math.max(0,Math.round((todayMs-dueMs)/86400000));
+}
+
+function calcNextSRS(w,rating){
+  initSRS(w);
+  const state=srsState(w);
+  const todayStr=td();
+  const step=w.srsStep||0;
+  const ease=w.srsFactor||SRS_START_EASE;
+
+  // ── LEARNING / NEW ──────────────────────────────────────────────
+  if(state==='new'||state==='learning'){
+    if(rating==='again'){
+      const r=minutesToNextReview(SRS_STEPS_MIN[0]);
+      return{nextReview:r.type==='date'?r.value:null,nextReviewMins:r.type==='time'?SRS_STEPS_MIN[0]:null,
+             newInterval:0,newFactor:ease,newState:'learning',newStep:0};
+    }
+    if(rating==='hard'){
+      const mins=step===0
+        ?Math.round((SRS_STEPS_MIN[0]+SRS_STEPS_MIN[1])/2) // 6m = avg of 1m+10m
+        :(SRS_STEPS_MIN[step]||SRS_STEPS_MIN[SRS_STEPS_MIN.length-1]);
+      const r=minutesToNextReview(mins);
+      return{nextReview:r.type==='date'?r.value:null,nextReviewMins:r.type==='time'?mins:null,
+             newInterval:0,newFactor:ease,newState:'learning',newStep:step};
+    }
+    if(rating==='easy'){
+      const interval=Math.max(SRS_GRAD_INTERVAL,Math.round(SRS_GRAD_INTERVAL*easeMult(ease)*SRS_EASY_BONUS));
+      return{nextReview:addDays(todayStr,interval),nextReviewMins:null,
+             newInterval:interval,newFactor:Math.min(ease+15,400),newState:'review',newStep:0};
+    }
+    // good: advance step
+    const nextStep=step+1;
+    if(nextStep>=SRS_STEPS_MIN.length){
+      return{nextReview:addDays(todayStr,SRS_GRAD_INTERVAL),nextReviewMins:null,
+             newInterval:SRS_GRAD_INTERVAL,newFactor:ease,newState:'review',newStep:0};
+    }
+    const mins=SRS_STEPS_MIN[nextStep];
+    const r=minutesToNextReview(mins);
+    return{nextReview:r.type==='date'?r.value:null,nextReviewMins:r.type==='time'?mins:null,
+           newInterval:0,newFactor:ease,newState:'learning',newStep:nextStep};
+  }
+
+  // ── REVIEW (SM-2 exact) ──────────────────────────────────────────
+  let newEase=ease;
+  let interval=Math.max(1,w.srsInterval||1);
+  // Late review bonus: add overdue days × 0 to prevent gaming; Anki adds a portion
+  const overdue=daysOverdue(w);
+  const lateDays=overdue>0?Math.round(overdue*0.5):0;
+
+  if(rating==='again'){
+    // ease −20 points, enter relearning (requeue), interval reset to 1
+    newEase=Math.max(SRS_MIN_EASE,ease-20);
+    return{nextReview:addDays(todayStr,1),nextReviewMins:null,
+           newInterval:1,newFactor:newEase,newState:'review',newStep:0,requeue:true};
+  }
+  if(rating==='hard'){
+    // ease −15 points, interval × hard_interval × interval_mod
+    newEase=Math.max(SRS_MIN_EASE,ease-15);
+    interval=Math.max(interval+1,Math.round(interval*SRS_HARD_INTERVAL*SRS_INTERVAL_MOD)+lateDays);
+  } else if(rating==='good'){
+    // ease unchanged, interval × ease × interval_mod
+    interval=Math.max(interval+1,Math.round(interval*easeMult(ease)*SRS_INTERVAL_MOD)+lateDays);
+  } else if(rating==='easy'){
+    // ease +15 points, interval × ease × easy_bonus × interval_mod
+    newEase=Math.min(ease+15,400);
+    interval=Math.max(interval+1,Math.round(interval*easeMult(ease)*SRS_EASY_BONUS*SRS_INTERVAL_MOD)+lateDays);
+  }
+  interval=Math.max(1,interval);
+  return{nextReview:addDays(todayStr,interval),nextReviewMins:null,
+         newInterval:interval,newFactor:newEase,newState:'review',newStep:0};
+}
+
+function applyRating(wordObj,rating){
+  let target=null;
+  DB.groups.forEach(g=>g.words.forEach(w=>{if(w.word===wordObj.word)target=w;}));
+  if(!target)return{requeue:false};
+  initSRS(target);
+  const result=calcNextSRS(target,rating);
+  target.studied=true;
+  target.srsState=result.newState;
+  target.srsInterval=result.newInterval;
+  target.srsFactor=result.newFactor;
+  target.srsStep=result.newStep;
+  if(result.nextReview)target.nextReview=result.nextReview;
+  if(result.nextReviewMins!==null){
+    target.nextReviewAt=new Date(Date.now()+result.nextReviewMins*60000).toISOString();
+    target.nextReview=null;
+  }
+  if(!target.learnedDate)target.learnedDate=td();
+  sDB();
+  return result;
+}
+
+function intervalLabel(w,rating){
+  const tmp={...w};initSRS(tmp);
+  const res=calcNextSRS(tmp,rating);
+  if(res.nextReviewMins!==null){
+    const m=res.nextReviewMins;
+    return m<60?`${m}m`:`${Math.round(m/60)}h`;
+  }
+  if(!res.nextReview)return '<1m';
+  const days=Math.round((new Date(res.nextReview)-new Date(td()))/(86400000));
+  if(days<=0)return 'today';
+  if(days===1)return '1d';
+  if(days<30)return `${days}d`;
+  return `${Math.round(days/30)}mo`;
+}
+
+function sortByOverdueness(cards){
+  const todayMs=new Date(td()).setHours(0,0,0,0);
+  return [...cards].sort((a,b)=>{
+    const aOver=a.nextReview?Math.max(0,(todayMs-new Date(a.nextReview).setHours(0,0,0,0))/86400000):0;
+    const bOver=b.nextReview?Math.max(0,(todayMs-new Date(b.nextReview).setHours(0,0,0,0))/86400000):0;
+    const aInt=Math.max(1,a.srsInterval||1);
+    const bInt=Math.max(1,b.srsInterval||1);
+    return (bOver/bInt)-(aOver/aInt);
+  });
+}
+
+function isLearningCardReady(w){
+  if(!w.nextReviewAt)return true;
+  return Date.now()>=(new Date(w.nextReviewAt).getTime()-SRS_LOOKAHEAD_MIN*60000);
+}
+
+// ── TIMER ─────────────────────────────────────────────────────────
+let cardTimerStart=0,cardTimerTotal=0;
+function startCardTimer(){cardTimerStart=Date.now();}
+function stopCardTimer(){
+  if(!cardTimerStart)return;
+  cardTimerTotal+=Math.min(SRS_TIMER_CAP,(Date.now()-cardTimerStart)/1000);
+  cardTimerStart=0;
+}
+
+
+
+
+// ── DAILY LIMIT ───────────────────────────────────────────────────
+function getLimit(){return parseInt(localStorage.getItem('sb-daily-limit')||'10',10);}
+function setLimit(n){localStorage.setItem('sb-daily-limit',String(Math.max(1,n)));}
+function getLearnedTodayCount(){
+  const t=td();
+  return aw().filter(w=>w.learnedDate===t).length;
+}
+function newWordsRemainingToday(){
+  return Math.max(0,getLimit()-getLearnedTodayCount());
+}
+
+function editLimit(){
+  const el=document.getElementById('dash-limit-val');
+  if(!el)return;
+  const cur=getLimit();
+  el.outerHTML=`<input class="srs-limit-inp" id="limit-inp" type="number" min="1" max="200" value="${cur}"
+    onblur="saveLimit(this)" onkeydown="if(event.key==='Enter')this.blur();if(event.key==='Escape'){this.value=${cur};this.blur();}">`;
+  const inp=document.getElementById('limit-inp');
+  if(inp){inp.focus();inp.select();}
+}
+function saveLimit(inp){
+  const v=parseInt(inp.value,10);
+  if(!isNaN(v)&&v>0)setLimit(v);
+  renderStudyHome();
+}
+
+// ── STUDY HOME ────────────────────────────────────────────────────
+function daysBetween(d1,d2){
+  const t1=new Date(d1).setHours(0,0,0,0);
+  const t2=new Date(d2).setHours(0,0,0,0);
+  return Math.round((t2-t1)/(1000*60*60*24));
+}
+
+function renderStudyHome(){
+  ['study-home','study-screen','study-done'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.style.display=id==='study-home'?'':'none';
+  });
+  const todayStr=td();
+  const allWords=aw();
+  const dueWords=allWords.filter(w=>w.studied&&w.nextReview&&w.nextReview<=todayStr&&srsState(w)==='review');
+  const newWords=allWords.filter(w=>srsState(w)==='new');
+  const knownWords=allWords.filter(w=>w.studied&&srsState(w)==='review');
+  const remaining=newWordsRemainingToday();
+  const limit=getLimit();
+
+  // Update dashboard numbers
+  ss('dash-new',remaining);
+  ss('dash-due',dueWords.length);
+  ss('dash-known',knownWords.length);
+  ss('dash-limit-val',`<span onclick="editLimit()" title="Click to edit" style="cursor:pointer;border-bottom:1px dashed var(--border);">${limit}</span>`);
+
+  // Update button subs
+  ss('btn-new-sub',remaining>0?`${remaining} remaining today`:'Done for today ✓');
+  ss('btn-due-sub',dueWords.length>0?`${dueWords.length} card${dueWords.length!==1?'s':''}`:'Nothing due ✓');
+  const btnNew=document.getElementById('btn-learn-new');
+  const btnRev=document.getElementById('btn-review-due');
+  if(btnNew)btnNew.disabled=remaining<=0||newWords.length===0;
+  if(btnRev)btnRev.disabled=dueWords.length===0;
+
+  // Group tiles
+  const sg=document.getElementById('sets-grid');
+  if(!DB.groups.length){
+    sg.innerHTML='<div class="empty" style="border-radius:0;"><div class="empty-icon">△</div><div class="empty-title">No groups yet.</div><div class="empty-sub">Add words to get started.</div></div>';
+    return;
+  }
+  sg.innerHTML=DB.groups.map(g=>{
+    const remembered=g.words.filter(w=>w.studied).length;
+    const total=g.words.length;
+    const pct=total?Math.round(remembered/total*100):0;
+    const ls=g.lastStudiedAt||null;
+    let agoStr='';
+    if(ls){
+      const days=daysBetween(ls.slice(0,10),todayStr);
+      agoStr=days===0?'today':days===1?'1 day ago':`${days} days ago`;
+    }
+    const isStudied=g.studied===true;
+    const hasLink=!!g.link;
+    let cls='set-tile';
+    if(isStudied)cls+=' studied-tile';
+    if(hasLink)cls+=' linked-tile';
+    return `<div class="${cls}" onclick="startFlashGroup('${esc(g.id)}')">
+      <div class="tile-date">${fmtD(g.date)}</div>
+      <div class="tile-words">${g.words.slice(0,3).map(w=>w.word).join(', ')}${total>3?'…':''}</div>
+      <div class="tile-stats">
+        <span>${remembered}/${total} learned${agoStr?' · '+agoStr:''}</span>
+        <div class="tile-stat-bar"><div class="tile-stat-fill" style="width:${pct}%"></div></div>
+      </div>
+      ${hasLink?`<div class="tile-link">↗ ${safeH(g.link)}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// ── STUDY SESSIONS ────────────────────────────────────────────────
+let fcCards=[],fcIdx=0,fcGid=null,curW=[],fcMode='group';
+// fcMode: 'new' | 'review' | 'group'
+
+function startLearnNew(){
+  const remaining=newWordsRemainingToday();
+  if(remaining<=0)return;
+  // Pull new words across all groups (oldest groups first)
+  const newW=[];
+  DB.groups.forEach(g=>g.words.forEach(w=>{if(srsState(w)==='new')newW.push(w);}));
+  const batch=newW.slice(0,remaining);
+  if(!batch.length)return;
+  startFlash(batch,'Learn New',null,'new');
+}
+
+function startReviewDue(){
+  const todayStr=td();
+  const due=aw().filter(w=>w.studied&&w.nextReview&&w.nextReview<=todayStr&&srsState(w)==='review');
+  if(!due.length)return;
+  // Sort by relative overdueness (most forgotten first)
+  startFlash(sortByOverdueness(due),'Review Due',null,'review');
+}
+
+function startFlashGroup(gid){
+  const g=DB.groups.find(g=>g.id===gid);
+  if(!g||!g.words.length)return;
+  startFlash([...g.words],g.name||(g.words[0]?.word)||fmtD(g.date),gid,'group');
+}
+
+function startFlash(words,label,gid,mode){
+  fcCards=shuf([...words]);fcIdx=0;fcGid=gid;curW=[...words];fcMode=mode||'group';
+  // For review mode, we may requeue cards — use a queue approach
+  fcQueue=[...fcCards];fcQIdx=0;
+  document.getElementById('study-home').style.display='none';
+  document.getElementById('study-done').style.display='none';
+  document.getElementById('study-screen').style.display='block';
+  document.getElementById('s-name').textContent=label;
+  document.getElementById('retry-area').innerHTML='';
+  document.getElementById('rv-area').innerHTML='';
+  showNextCard();
+}
+
+// Queue-based (supports requeue for 'again')
+let fcQueue=[],fcQIdx=0,fcTotalSeen=0;
+
+function showNextCard(){
+  document.getElementById('rv-area').innerHTML='';
+  if(fcQIdx>=fcQueue.length){flashDone();return;}
+  const item=fcQueue[fcQIdx];
+  // If this is a learning card with a future due time, check look-ahead
+  if(item.nextReviewAt&&srsState(item)==='learning'){
+    if(!isLearningCardReady(item)){
+      // Not ready yet — try to find another card to show first
+      const nextReady=fcQueue.findIndex((c,i)=>i>fcQIdx&&(!c.nextReviewAt||isLearningCardReady(c)));
+      if(nextReady!==-1){
+        // Swap ready card to current position
+        [fcQueue[fcQIdx],fcQueue[nextReady]]=[fcQueue[nextReady],fcQueue[fcQIdx]];
+      }
+      // If still not ready, show anyway (look-ahead already covers 20min)
+    }
+  }
+  const finalItem=fcQueue[fcQIdx];
+  const state=srsState(finalItem);
+  updFlashProg();
+  showFlashCard(finalItem,state);
+}
+
+function showFlashCard(item,state){
+  startCardTimer();
+  const hasEx=item.ex&&item.ex.length>2&&!item.ex.includes('no example');
+  const tmpW={...item,srsFactor:item.srsFactor||SRS_START_EASE,srsInterval:item.srsInterval||0,srsStep:item.srsStep||0};
+  const lblAgain=intervalLabel(tmpW,'again');
+  const lblHard=intervalLabel(tmpW,'hard');
+  const lblGood=intervalLabel(tmpW,'good');
+  const lblEasy=intervalLabel(tmpW,'easy');
+  const isNew=state==='new';
+  const stepNum=(item.srsStep||0)+1;
+  const stepBadge=state==='learning'
+    ?`<div class="step-badge">⟳ Step ${stepNum}/${SRS_STEPS_MIN.length}</div>`
+    :isNew?`<div class="step-badge" style="background:var(--blue-bg);color:var(--blue-text);border-color:rgba(24,95,165,.3);">✦ New word</div>`:'';
+  const audioBtn=item.audioUrl
+    ?`<button class="audio-btn" onclick="event.stopPropagation();playAudio('${esc(item.audioUrl)}')" title="Listen">🔊</button>`:'';
+  ss('q-area',`
+    <div class="fc-wrap" onclick="flipCard()" id="fc-wrap">
+      <div class="fc" id="fc">
+        <div class="fc-face fc-front">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;">
+            <div class="fc-front-hint">TAP TO REVEAL DEFINITION</div>
+            ${audioBtn}
+          </div>
+          ${stepBadge}
+          <div class="fc-word">${item.word}</div>
+          <div>${ptag(item.pos)}</div>
+          <div class="fc-tap">↓ tap to flip</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-back-label">DEFINITION</div>
+          <div class="fc-def">${item.def}</div>
+          ${hasEx?`<div class="fc-ex">"${item.ex}"</div>`:''}
+          <div class="fc-anki" id="fc-anki" style="display:none;">
+            <div class="fc-anki-label">How well did you remember?</div>
+            <div class="anki-row">
+              <button class="anki-btn anki-again" onclick="event.stopPropagation();rateCard('again')">Again<span class="anki-label">${lblAgain}</span></button>
+              <button class="anki-btn anki-hard" onclick="event.stopPropagation();rateCard('hard')">Hard<span class="anki-label">${lblHard}</span></button>
+              <button class="anki-btn anki-good" onclick="event.stopPropagation();rateCard('good')">Good<span class="anki-label">${lblGood}</span></button>
+              <button class="anki-btn anki-easy" onclick="event.stopPropagation();rateCard('easy')">Easy<span class="anki-label">${lblEasy}</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+      <button class="btn btn-sm" onclick="skipCard()" style="color:var(--muted);">Skip →</button>
+    </div>`);
+  fcFlipped=false;
+}
+
+// Audio playback
+let currentAudio=null;
+function playAudio(url){
+  if(currentAudio){currentAudio.pause();currentAudio=null;}
+  if(!url)return;
+  currentAudio=new Audio(url);
+  currentAudio.play().catch(()=>{});
+}
+
+let fcFlipped=false;
+function flipCard(){
+  const fc=document.getElementById('fc');if(!fc)return;
+  if(fcFlipped)return; // don't re-flip
+  fcFlipped=true;
+  fc.classList.add('flipped');
+  setTimeout(()=>{const a=document.getElementById('fc-anki');if(a)a.style.display='';},350);
+}
+
+function rateCard(rating){
+  stopCardTimer();
+  const item=fcQueue[fcQIdx];
+  const result=applyRating(item,rating);
+  if(fcGid){const g=DB.groups.find(g=>g.id===fcGid);if(g)g.lastStudiedAt=new Date().toISOString();}
+  else{DB.groups.forEach(g=>{if(g.words.find(w=>w.word===item.word))g.lastStudiedAt=new Date().toISOString();});}
+  sDB();
+  // Requeue: again-on-review OR learning card that needs more steps
+  if(result.requeue||(result.newState==='learning'&&!result.nextReview&&result.nextReviewMins!==null)){
+    // Store due time on the queued item for look-ahead
+    const qItem={...item,nextReviewAt:result.nextReviewMins!=null?new Date(Date.now()+result.nextReviewMins*60000).toISOString():null,
+                  srsStep:result.newStep,srsState:result.newState};
+    const insertAt=Math.min(fcQueue.length,fcQIdx+3+Math.floor(Math.random()*2));
+    fcQueue.splice(insertAt,0,qItem);
+  }
+  fcFlipped=false;
+  fcQIdx++;
+  fcTotalSeen++;
+  showNextCard();
+}
+
+function skipCard(){stopCardTimer();fcFlipped=false;fcQIdx++;showNextCard();}
+
+function updFlashProg(){
+  const total=fcQueue.length;
+  const pct=total?Math.min(100,Math.round(fcQIdx/total*100)):0;
+  document.getElementById('s-prog').style.width=pct+'%';
+  document.getElementById('s-lbl').textContent=`${fcQIdx} / ${total}`;
+}
+
+function flashDone(){
+  // Mark group studied if group session
+  if(fcGid){
+    const g=DB.groups.find(g=>g.id===fcGid);
+    if(g){g.studied=true;g.lastStudiedAt=new Date().toISOString();}
+  }
+  sDB();
+  document.getElementById('study-screen').style.display='none';
+  document.getElementById('study-done').style.display='block';
+  const learned=fcMode==='new'?curW.length:fcTotalSeen;
+  ss('done-big','Session complete ✓');
+  document.getElementById('done-sub').textContent=
+    fcMode==='new'?`${curW.length} new word${curW.length!==1?'s':''} added to your schedule.`:
+    fcMode==='review'?`${curW.length} card${curW.length!==1?'s':''} reviewed.`:
+    `${curW.length} words studied.`;
+  updateDueBanner();
+}
+
+function exitStudy(){
+  document.getElementById('study-screen').style.display='none';
+  document.getElementById('study-done').style.display='none';
+  document.getElementById('study-home').style.display='';
+  fcFlipped=false;fcTotalSeen=0;
+  renderStudyHome();
+}
+function repeatSet(){startFlash(curW,document.getElementById('s-name').textContent,fcGid,fcMode);}
+
+// ── TEST ─────────────────────────────────────────────────────────
+// "70% remembered" = graduated to review AND ease ≥ 215 (hasn't been hammered with Hard/Again)
+function getTestPool(){
+  return aw().filter(w=>
+    w.studied &&
+    srsState(w)==='review' &&
+    (w.srsFactor||SRS_START_EASE)>=215
+  );
+}
+
+function renderTestHome(){
+  const pool=getTestPool();
+  const info=document.getElementById('fill-pool-info');
+
+  if(!pool.length){
+    info.innerHTML=`<div class="today-box" style="text-align:center;padding:24px;">
+      <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">No words ready yet</div>
+      <div style="font-size:12px;color:var(--muted);">Study some words first — once you graduate them from learning, they'll appear here.</div>
+    </div>`;
+  } else {
+    const sample=shuf([...pool]).slice(0,8).map(w=>`<span class="test-chip">${w.word}</span>`).join('');
+    info.innerHTML=`<div class="today-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--ink);">${pool.length} word${pool.length!==1?'s':''} ready to test</div>
+          <div style="font-size:11px;color:var(--mid);margin-top:2px;">studied · graduated · 70%+ remembered</div>
+        </div>
+        <button class="btn-primary" onclick="startFill()">Start →</button>
+      </div>
+      <div class="test-chips" style="margin:0;">${sample}${pool.length>8?`<span class="test-chip" style="color:var(--mid);">+${pool.length-8} more</span>`:''}</div>
+    </div>`;
+  }
+
+  // AI paragraph: only groups WITHOUT a source link
+  const noLinkGroups=DB.groups.filter(g=>!g.link);
+  const pgl=document.getElementById('para-group-list');
+  if(!noLinkGroups.length){
+    pgl.innerHTML='<div style="font-size:12px;color:var(--mid);padding:12px 0;">All your groups have source links — go read those articles! 📖</div>';
+  } else {
+    pgl.innerHTML=noLinkGroups.map(g=>`
+      <div class="set-tile" onclick="startPara('${esc(g.id)}')">
+        <div class="tile-date">${fmtD(g.date)}</div>
+        <div class="tile-words">${g.words.slice(0,3).map(w=>w.word).join(', ')}${g.words.length>3?'…':''}</div>
+        <div class="tile-meta" style="margin-top:4px;font-size:10px;color:var(--mid);">${g.words.length} words · click to generate</div>
+      </div>`).join('');
+  }
+}
+
+// ── FILL IN BLANK ─────────────────────────────────────────────────
+let fillWords=[],fillIdx=0,fillMissed=[],fillGid=null;
+
+function startFill(){
+  const pool=getTestPool();
+  if(!pool.length){alert('No words ready yet — study some first!');return;}
+  // Only use words that have a usable example sentence; fallback to def-only
+  fillWords=shuf([...pool]);
+  fillIdx=0;fillMissed=[];fillGid=null;
+  document.getElementById('test-home').style.display='none';
+  document.getElementById('fill-done').style.display='none';
+  document.getElementById('fill-session').style.display='block';
+  document.getElementById('fill-name').textContent=`${pool.length} words`;
+  showFillQ();
+}
+
+function showFillQ(){
+  const pct=fillWords.length?Math.min(100,Math.round(fillIdx/fillWords.length*100)):0;
+  document.getElementById('fill-prog').style.width=pct+'%';
+  document.getElementById('fill-lbl').textContent=`${fillIdx} / ${fillWords.length}`;
+  if(fillIdx>=fillWords.length){
+    if(fillMissed.length){
+      fillWords=[...fillWords,...shuf(fillMissed)];
+      fillMissed=[];
+      showFillQ();return;
+    }
+    document.getElementById('fill-session').style.display='none';
+    document.getElementById('fill-done').style.display='block';
+    ss('fill-done-sub',`Practised ${fillWords.length} word${fillWords.length!==1?'s':''}.`);
+    return;
+  }
+  const item=fillWords[fillIdx];
+  // blank out the word in the example (or use definition if no example)
+  const hasEx=item.ex&&item.ex.length>4;
+  const sentence=hasEx
+    ?item.ex.replace(new RegExp(item.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'______')
+    :'______';
+  const isBlankEx=hasEx&&sentence.includes('______');
+  const prompt=isBlankEx?sentence:`Definition: ${item.def}`;
+  ss('fill-q-area',`
+    <div class="act-lbl">Fill in the blank</div>
+    <div class="q-card">
+      <div style="font-size:15px;line-height:1.9;color:var(--ink);margin-bottom:10px;">
+        ${prompt.replace('______','<strong style="letter-spacing:.1em;color:var(--blue);">______</strong>')}
+      </div>
+      ${isBlankEx?`<div style="font-size:12px;color:var(--mid);margin-top:4px;">${item.def}</div>`:''}
+      <div style="margin-top:8px;">${ptag(item.pos)}</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <input class="inp" id="fill-inp" placeholder="Type the word…" style="flex:1;" autocomplete="off">
+      <button class="btn-primary" id="fill-check-btn" onclick="checkFill()">Check →</button>
+    </div>
+    <div id="fill-fb" style="font-size:13px;min-height:18px;"></div>
+    <div id="fill-next" style="display:none;margin-top:12px;">
+      <button class="btn-primary" onclick="nextFill()">Next →</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+      <button class="btn btn-sm" onclick="nextFill(true)" style="color:var(--muted);">Skip →</button>
+    </div>`);
+  const inp=document.getElementById('fill-inp');
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')checkFill();});
+  inp.focus();
+  window._fillItem=item;
+}
+
+function checkFill(){
+  const item=window._fillItem;
+  const val=(document.getElementById('fill-inp').value||'').trim().toLowerCase();
+  const correct=item.word.toLowerCase();
+  const ok=val===correct||val===correct.split(' ')[0]; // allow first word of phrase
+  document.getElementById('fill-inp').disabled=true;
+  document.getElementById('fill-check-btn').disabled=true;
+  if(ok){
+    ss('fill-fb',`<span style="color:var(--green);font-weight:600;">✓ Correct!</span>`);
+  } else {
+    if(!fillMissed.find(w=>w.word===item.word))fillMissed.push(item);
+    ss('fill-fb',`<span style="color:var(--red);">✕ The answer was: <strong>${item.word}</strong></span>`);
+  }
+  document.getElementById('fill-next').style.display='';
+}
+
+function nextFill(skip=false){
+  if(skip&&!fillMissed.find(w=>w.word===window._fillItem?.word))
+    fillMissed.push(window._fillItem);
+  fillIdx++;showFillQ();
+}
+
+function repeatFill(){startFill();}
+
+function exitFill(){
+  document.getElementById('fill-session').style.display='none';
+  document.getElementById('fill-done').style.display='none';
+  document.getElementById('test-home').style.display='';
+  renderTestHome();
+}
+
+// ── AI PARAGRAPH ──────────────────────────────────────────────────
+let paraGid=null;
+
+async function startPara(gid){
+  const g=DB.groups.find(g=>g.id===gid);
+  if(!g)return;
+  paraGid=gid;
+  document.getElementById('test-out').style.display='';
+  ss('test-st','<span class="ld"></span><span class="ld"></span><span class="ld"></span> Generating paragraph…');
+  document.getElementById('test-para').innerHTML='';
+  document.getElementById('test-wl').innerHTML='';
+  await genPara(g);
+}
+
+async function regenPara(){
+  if(!paraGid)return;
+  const g=DB.groups.find(g=>g.id===paraGid);
+  if(g)await genPara(g);
+}
+
+async function genPara(g){
+  const words=g.words;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:700,
+        system:'You are a vocabulary teacher. Return ONLY valid JSON, no markdown.',
+        messages:[{role:'user',content:`Write a compelling paragraph (5-8 sentences, quality magazine style) that naturally uses ALL of these words: ${words.map(w=>w.word).join(', ')}.\nReturn ONLY JSON: {"paragraph":"the full paragraph text"}`}]
+      })
+    });
+    if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'API '+r.status);}
+    const d=await r.json();
+    const raw=(d.content?.[0]?.text||'').replace(/```json|```/g,'').trim();
+    let p;try{p=JSON.parse(raw);}catch(e){throw new Error('Parse error — try again');}
+    let para=p.paragraph;
+    words.forEach(w=>{
+      const re=new RegExp(`(${w.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi');
+      para=para.replace(re,'<mark>$1</mark>');
+    });
+    ss('test-st','');
+    document.getElementById('test-para').innerHTML=para;
+    document.getElementById('test-wl').innerHTML=words.map(w=>`<div class="twi"><div class="twi-name">${w.word} ${ptag(w.pos)}</div><div class="twi-def">${w.def}</div></div>`).join('');
+  }catch(e){ss('test-st',`<span style="color:var(--red);">Error: ${e.message}</span>`);}
+}
+
+// ── DUE BANNER ────────────────────────────────────────────────────
+function updateDueBanner(){
+  const todayStr=td();
+  const due=aw().filter(w=>w.studied&&w.nextReview&&w.nextReview<=todayStr);
+  const pill=document.getElementById('due-pill');
+  if(due.length){pill.classList.add('on');document.getElementById('due-txt').textContent=`${due.length} word${due.length>1?'s':''} due`;}
+  else pill.classList.remove('on');
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+lDB();
+seedPreset();
+initKeyUI();
+renderVocab();
+updateDueBanner();
+</script>
+</body>
+</html>
